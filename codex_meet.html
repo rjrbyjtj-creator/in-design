@@ -1,0 +1,2249 @@
+<!DOCTYPE html><html lang="fa" class="dark" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codex — جلسه ویدیویی ایجنت‌ها (Meet)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style data-stitch-css-vh="a097e4d267d6f5c3===
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      color-scheme: dark;
+      --bg-shell: #191919;
+      --bg-sidebar: #1f1f1f;
+      --bg-main: #191919;
+      --bg-surface: #262624;
+      --bg-surface-hover: #30302d;
+      --bg-composer: #303030;
+      --ai-box-deep: #141413;
+      --ai-box-lift: #282826;
+      --border-subtle: rgba(255, 255, 255, 0.065);
+      --border-strong: rgba(255, 255, 255, 0.13);
+      --text-primary: #eceae4;
+      --text-secondary: #b5b3ac;
+      --text-muted: #8a8880;
+      --accent-blue: #d97757;
+      --accent-blue-hover: #e48667;
+      --accent-glow: rgba(217, 119, 87, 0.12);
+      --accent-green: #10b981;
+      --danger: #d94f3d;
+      --danger-hover: #e55e4d;
+      --tm-eye: #141413;
+      --tm-line: #1c1c1a;
+      --tm-shadow: rgba(0, 0, 0, 0.44);
+      --font-sans: &#39;Vazirmatn&#39;, &#39;Inter&#39;, system-ui, -apple-system, sans-serif;
+      --font-mono: &#39;JetBrains Mono&#39;, monospace;
+      --radius-lg: 18px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-shell);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    /* Full-bleed Google Meet Shell (No top header, clean &amp; spacious) */
+    .meet-shell {
+      display: flex;
+      width: 100vw;
+      height: 100vh;
+      background:
+        radial-gradient(920px 520px at 50% 0%, rgba(217, 119, 87, 0.04), transparent 72%),
+        var(--bg-main);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Main Stage */
+    .stage-container {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 24px 96px 24px;
+      position: relative;
+    }
+
+    .stage-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .stage-grid.layout-spotlight {
+      grid-template-columns: 1fr 250px;
+      grid-template-rows: repeat(5, minmax(0, 1fr));
+    }
+    .stage-grid.layout-spotlight .tile-spotlight {
+      grid-column: 1;
+      grid-row: 1 / -1;
+    }
+
+    /* Screen Share Stage */
+    .screenshare-stage {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      gap: 14px;
+    }
+    .stage-container.sharing .stage-grid { display: none; }
+    .stage-container.sharing .screenshare-stage { display: flex; }
+
+    .screenshare-main {
+      flex: 1;
+      min-width: 0;
+      background: var(--ai-box-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .screenshare-topbar {
+      height: 42px;
+      padding: 0 16px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .screenshare-canvas {
+      flex: 1;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      background: #161615;
+    }
+
+    .share-sidebar-mock {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .share-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.025);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .share-item.active {
+      background: var(--accent-glow);
+      border: 1px solid rgba(217, 119, 87, 0.35);
+      color: var(--text-primary);
+    }
+
+    .share-preview-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .screenshare-strip {
+      width: 230px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .screenshare-strip .mini-tile {
+      height: 130px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Clean Google Meet Agent Tile */
+    .agent-tile {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      user-select: none;
+    }
+
+    .agent-tile:hover {
+      border-color: var(--border-strong);
+    }
+
+    .agent-tile.speaking {
+      border-color: var(--accent-blue);
+      box-shadow:
+        0 0 0 1px rgba(217, 119, 87, 0.42),
+        0 14px 34px rgba(217, 119, 87, 0.12);
+    }
+
+    .tile-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    /* Mascot Stage */
+    .mascot-arena {
+      position: relative;
+      z-index: 2;
+      width: 204px;
+      height: 168px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mascot-svg {
+      width: 196px;
+      height: 160px;
+      overflow: visible;
+    }
+
+    .agent-tile.cam-off .mascot-arena {
+      opacity: 0.42;
+      filter: grayscale(0.35);
+    }
+
+    .cam-off-tag {
+      display: none;
+      position: absolute;
+      bottom: 52px;
+      z-index: 4;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(20, 20, 19, 0.78);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .agent-tile.cam-off .cam-off-tag { display: inline-block; }
+
+    /* Minimal Top Badges (Only Hand Raise or Hover Pin) */
+    .tile-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .hand-badge {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(217, 119, 87, 0.92);
+      color: #141413;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(217, 119, 87, 0.35);
+    }
+    .agent-tile.hand-raised .hand-badge { display: inline-flex; }
+
+    .tile-hover-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.16s;
+      pointer-events: auto;
+    }
+    .agent-tile:hover .tile-hover-actions { opacity: 1; }
+
+    .tile-action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(20, 20, 19, 0.76);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .tile-action-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #141413;
+    }
+
+    /* Clean Bottom-corner Nameplate + Mic */
+    .tile-bottom-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .nameplate {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(20, 20, 19, 0.65);
+      backdrop-filter: blur(8px);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .nameplate-role {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .mic-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(20, 20, 19, 0.68);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+    }
+    .mic-pill.muted {
+      background: rgba(217, 79, 61, 0.22);
+      color: #ff8b7b;
+    }
+    .mic-pill.active-wave {
+      background: rgba(217, 119, 87, 0.22);
+      color: var(--accent-blue);
+    }
+
+    .voice-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 11px;
+    }
+    .voice-bars span {
+      width: 2.5px;
+      border-radius: 2px;
+      background: var(--accent-blue);
+      animation: voiceBar 0.72s ease-in-out infinite alternate;
+    }
+    .voice-bars span:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .voice-bars span:nth-child(2) { height: 11px; animation-delay: 0.16s; }
+    .voice-bars span:nth-child(3) { height: 7px; animation-delay: 0.32s; }
+    @keyframes voiceBar {
+      from { transform: scaleY(0.45); }
+      to { transform: scaleY(1.1); }
+    }
+
+    /* Mascot Icon Animations */
+    [data-icon] g * { stroke-dasharray: 100 100; animation: trace 2.6s cubic-bezier(.65,0,.35,1) infinite; }
+    [data-icon=&#34;happy&#34;] g * { animation: check .6s ease-out both; }
+    @keyframes trace { 0% { stroke-dashoffset: 100; } 35%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+    @keyframes check { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+    .tri { animation: tri 1.5s cubic-bezier(.7,0,.3,1) infinite; }
+    .tri:nth-child(2) { animation-delay: -.5s; }
+    .tri:nth-child(3) { animation-delay: -1s; }
+    @keyframes tri { 0%, 100% { transform: translate(-10px, -8px); } 33.3% { transform: translate(11px, -2px); } 66.6% { transform: translate(-3px, 11px); } }
+
+    /* Live Captions Overlay */
+    .captions-bar {
+      position: absolute;
+      bottom: 94px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 660px;
+      width: calc(100% - 48px);
+      background: rgba(20, 20, 19, 0.88);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(14px);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 18;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+    .captions-bar.visible { display: flex; }
+    .caption-speaker { font-size: 12px; font-weight: 600; color: var(--accent-blue); white-space: nowrap; }
+    .caption-text { font-size: 13px; color: var(--text-primary); line-height: 1.5; }
+
+    /* Floating Reactions Layer */
+    .reactions-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 25;
+    }
+    .floating-reaction {
+      position: absolute;
+      bottom: 96px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(31, 31, 31, 0.9);
+      border: 1px solid var(--border-strong);
+      font-size: 18px;
+      animation: floatUp 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .floating-reaction span.sender { font-size: 11px; color: var(--text-secondary); font-weight: 500; }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(12px) scale(0.75); }
+      15% { opacity: 1; transform: translateY(-16px) scale(1); }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-230px) scale(1.06); }
+    }
+
+    /* On-Demand Floating Side Drawer (Hidden by default so stage stays uncluttered) */
+    .side-drawer {
+      width: 0;
+      height: 100%;
+      background: var(--bg-sidebar);
+      border-right: 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: width 0.22s ease, opacity 0.18s ease;
+      z-index: 22;
+    }
+    .side-drawer.open {
+      width: 348px;
+      border-right: 1px solid var(--border-subtle);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-header {
+      height: 52px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .drawer-title { font-size: 13.5px; font-weight: 600; }
+
+    .panel-body { flex: 1; min-height: 0; display: none; flex-direction: column; }
+    .panel-body.active { display: flex; }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-msg { display: flex; flex-direction: column; gap: 4px; }
+    .chat-msg-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; }
+    .chat-sender { font-weight: 600; color: var(--text-primary); }
+    .chat-sender.ai { color: var(--accent-blue); }
+    .chat-time { font-size: 10.5px; color: var(--text-muted); font-family: var(--font-mono); }
+    .chat-bubble {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      border-top-right-radius: 4px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+    .chat-msg.self .chat-bubble {
+      background: rgba(217, 119, 87, 0.12);
+      border-color: rgba(217, 119, 87, 0.25);
+    }
+
+    .chat-composer-wrap {
+      padding: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .chat-composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-composer);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+    .chat-composer:focus-within { border-color: var(--accent-blue); }
+    .chat-composer input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 12.5px;
+    }
+    .send-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--accent-blue);
+      color: #141413;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .panel-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .person-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+    }
+    .person-info { display: flex; align-items: center; gap: 10px; }
+    .person-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #141413;
+    }
+    .person-name { font-size: 12.5px; font-weight: 500; }
+    .person-role { font-size: 11px; color: var(--text-muted); }
+
+    /* Bottom Control Dock (Google Meet Style) */
+    .meet-dock-wrap {
+      position: absolute;
+      bottom: 18px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .dock-side {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: rgba(31, 31, 31, 0.78);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+    }
+    .timer-mono { font-family: var(--font-mono); font-size: 12px; direction: ltr; }
+
+    .dock-center-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: rgba(31, 31, 31, 0.92);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
+      position: relative;
+    }
+
+    .ctl-btn {
+      height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.16s ease;
+    }
+    .ctl-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .ctl-btn.active {
+      background: rgba(217, 119, 87, 0.18);
+      border-color: rgba(217, 119, 87, 0.5);
+      color: #f4a489;
+    }
+    .ctl-btn.muted-off {
+      background: rgba(217, 79, 61, 0.18);
+      border-color: rgba(217, 79, 61, 0.45);
+      color: #ff8e7e;
+    }
+    .ctl-btn.end-call {
+      background: var(--danger);
+      border-color: transparent;
+      color: #fff;
+      padding: 0 18px;
+      font-weight: 600;
+    }
+    .ctl-btn.end-call:hover { background: var(--danger-hover); }
+
+    .dock-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-subtle);
+      margin: 0 2px;
+    }
+
+    .icon-btn-sm {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(31, 31, 31, 0.84);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.15s;
+    }
+    .icon-btn-sm:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .icon-btn-sm.active {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      background: var(--accent-glow);
+    }
+
+    /* Emoji Popover */
+    .emoji-popover {
+      position: absolute;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 6px 10px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      z-index: 40;
+    }
+    .emoji-popover.open { display: flex; }
+    .emoji-choice {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 0;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.14s, background 0.14s;
+    }
+    .emoji-choice:hover { background: var(--bg-surface); transform: scale(1.16); }
+
+    /* Left Call Overlay */
+    .left-call-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-main);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .left-call-overlay.open { display: flex; }
+
+    /* Toast */
+    .toast-pill {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-blue);
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 90;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+  ">
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      color-scheme: dark;
+      --bg-shell: #191919;
+      --bg-sidebar: #1f1f1f;
+      --bg-main: #191919;
+      --bg-surface: #262624;
+      --bg-surface-hover: #30302d;
+      --bg-composer: #303030;
+      --ai-box-deep: #141413;
+      --ai-box-lift: #282826;
+      --border-subtle: rgba(255, 255, 255, 0.065);
+      --border-strong: rgba(255, 255, 255, 0.13);
+      --text-primary: #eceae4;
+      --text-secondary: #b5b3ac;
+      --text-muted: #8a8880;
+      --accent-blue: #d97757;
+      --accent-blue-hover: #e48667;
+      --accent-glow: rgba(217, 119, 87, 0.12);
+      --accent-green: #10b981;
+      --danger: #d94f3d;
+      --danger-hover: #e55e4d;
+      --tm-eye: #141413;
+      --tm-line: #1c1c1a;
+      --tm-shadow: rgba(0, 0, 0, 0.44);
+      --font-sans: 'Vazirmatn', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-lg: 18px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-shell);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    /* Full-bleed Google Meet Shell (No top header, clean & spacious) */
+    .meet-shell {
+      display: flex;
+      width: 100vw;
+      height: 1024px;
+      background:
+        radial-gradient(920px 520px at 50% 0%, rgba(217, 119, 87, 0.04), transparent 72%),
+        var(--bg-main);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Main Stage */
+    .stage-container {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 24px 96px 24px;
+      position: relative;
+    }
+
+    .stage-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .stage-grid.layout-spotlight {
+      grid-template-columns: 1fr 250px;
+      grid-template-rows: repeat(5, minmax(0, 1fr));
+    }
+    .stage-grid.layout-spotlight .tile-spotlight {
+      grid-column: 1;
+      grid-row: 1 / -1;
+    }
+
+    /* Screen Share Stage */
+    .screenshare-stage {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      gap: 14px;
+    }
+    .stage-container.sharing .stage-grid { display: none; }
+    .stage-container.sharing .screenshare-stage { display: flex; }
+
+    .screenshare-main {
+      flex: 1;
+      min-width: 0;
+      background: var(--ai-box-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .screenshare-topbar {
+      height: 42px;
+      padding: 0 16px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .screenshare-canvas {
+      flex: 1;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      background: #161615;
+    }
+
+    .share-sidebar-mock {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .share-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.025);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .share-item.active {
+      background: var(--accent-glow);
+      border: 1px solid rgba(217, 119, 87, 0.35);
+      color: var(--text-primary);
+    }
+
+    .share-preview-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .screenshare-strip {
+      width: 230px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .screenshare-strip .mini-tile {
+      height: 130px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Clean Google Meet Agent Tile */
+    .agent-tile {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      user-select: none;
+    }
+
+    .agent-tile:hover {
+      border-color: var(--border-strong);
+    }
+
+    .agent-tile.speaking {
+      border-color: var(--accent-blue);
+      box-shadow:
+        0 0 0 1px rgba(217, 119, 87, 0.42),
+        0 14px 34px rgba(217, 119, 87, 0.12);
+    }
+
+    .tile-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    /* Mascot Stage */
+    .mascot-arena {
+      position: relative;
+      z-index: 2;
+      width: 204px;
+      height: 168px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mascot-svg {
+      width: 196px;
+      height: 160px;
+      overflow: visible;
+    }
+
+    .agent-tile.cam-off .mascot-arena {
+      opacity: 0.42;
+      filter: grayscale(0.35);
+    }
+
+    .cam-off-tag {
+      display: none;
+      position: absolute;
+      bottom: 52px;
+      z-index: 4;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(20, 20, 19, 0.78);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .agent-tile.cam-off .cam-off-tag { display: inline-block; }
+
+    /* Minimal Top Badges (Only Hand Raise or Hover Pin) */
+    .tile-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .hand-badge {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(217, 119, 87, 0.92);
+      color: #141413;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(217, 119, 87, 0.35);
+    }
+    .agent-tile.hand-raised .hand-badge { display: inline-flex; }
+
+    .tile-hover-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.16s;
+      pointer-events: auto;
+    }
+    .agent-tile:hover .tile-hover-actions { opacity: 1; }
+
+    .tile-action-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(20, 20, 19, 0.76);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .tile-action-btn:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #141413;
+    }
+
+    /* Clean Bottom-corner Nameplate + Mic */
+    .tile-bottom-bar {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .nameplate {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(20, 20, 19, 0.65);
+      backdrop-filter: blur(8px);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .nameplate-role {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .mic-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(20, 20, 19, 0.68);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+    }
+    .mic-pill.muted {
+      background: rgba(217, 79, 61, 0.22);
+      color: #ff8b7b;
+    }
+    .mic-pill.active-wave {
+      background: rgba(217, 119, 87, 0.22);
+      color: var(--accent-blue);
+    }
+
+    .voice-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 11px;
+    }
+    .voice-bars span {
+      width: 2.5px;
+      border-radius: 2px;
+      background: var(--accent-blue);
+      animation: voiceBar 0.72s ease-in-out infinite alternate;
+    }
+    .voice-bars span:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .voice-bars span:nth-child(2) { height: 11px; animation-delay: 0.16s; }
+    .voice-bars span:nth-child(3) { height: 7px; animation-delay: 0.32s; }
+    @keyframes voiceBar {
+      from { transform: scaleY(0.45); }
+      to { transform: scaleY(1.1); }
+    }
+
+    /* Mascot Icon Animations */
+    [data-icon] g * { stroke-dasharray: 100 100; animation: trace 2.6s cubic-bezier(.65,0,.35,1) infinite; }
+    [data-icon="happy"] g * { animation: check .6s ease-out both; }
+    @keyframes trace { 0% { stroke-dashoffset: 100; } 35%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+    @keyframes check { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+    .tri { animation: tri 1.5s cubic-bezier(.7,0,.3,1) infinite; }
+    .tri:nth-child(2) { animation-delay: -.5s; }
+    .tri:nth-child(3) { animation-delay: -1s; }
+    @keyframes tri { 0%, 100% { transform: translate(-10px, -8px); } 33.3% { transform: translate(11px, -2px); } 66.6% { transform: translate(-3px, 11px); } }
+
+    /* Live Captions Overlay */
+    .captions-bar {
+      position: absolute;
+      bottom: 94px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 660px;
+      width: calc(100% - 48px);
+      background: rgba(20, 20, 19, 0.88);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(14px);
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 18;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+    .captions-bar.visible { display: flex; }
+    .caption-speaker { font-size: 12px; font-weight: 600; color: var(--accent-blue); white-space: nowrap; }
+    .caption-text { font-size: 13px; color: var(--text-primary); line-height: 1.5; }
+
+    /* Floating Reactions Layer */
+    .reactions-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 25;
+    }
+    .floating-reaction {
+      position: absolute;
+      bottom: 96px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(31, 31, 31, 0.9);
+      border: 1px solid var(--border-strong);
+      font-size: 18px;
+      animation: floatUp 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .floating-reaction span.sender { font-size: 11px; color: var(--text-secondary); font-weight: 500; }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(12px) scale(0.75); }
+      15% { opacity: 1; transform: translateY(-16px) scale(1); }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-230px) scale(1.06); }
+    }
+
+    /* On-Demand Floating Side Drawer (Hidden by default so stage stays uncluttered) */
+    .side-drawer {
+      width: 0;
+      height: 100%;
+      background: var(--bg-sidebar);
+      border-right: 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: width 0.22s ease, opacity 0.18s ease;
+      z-index: 22;
+    }
+    .side-drawer.open {
+      width: 348px;
+      border-right: 1px solid var(--border-subtle);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-header {
+      height: 52px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .drawer-title { font-size: 13.5px; font-weight: 600; }
+
+    .panel-body { flex: 1; min-height: 0; display: none; flex-direction: column; }
+    .panel-body.active { display: flex; }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-msg { display: flex; flex-direction: column; gap: 4px; }
+    .chat-msg-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; }
+    .chat-sender { font-weight: 600; color: var(--text-primary); }
+    .chat-sender.ai { color: var(--accent-blue); }
+    .chat-time { font-size: 10.5px; color: var(--text-muted); font-family: var(--font-mono); }
+    .chat-bubble {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      border-top-right-radius: 4px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+    .chat-msg.self .chat-bubble {
+      background: rgba(217, 119, 87, 0.12);
+      border-color: rgba(217, 119, 87, 0.25);
+    }
+
+    .chat-composer-wrap {
+      padding: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .chat-composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-composer);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+    .chat-composer:focus-within { border-color: var(--accent-blue); }
+    .chat-composer input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 12.5px;
+    }
+    .send-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--accent-blue);
+      color: #141413;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .panel-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .person-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+    }
+    .person-info { display: flex; align-items: center; gap: 10px; }
+    .person-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #141413;
+    }
+    .person-name { font-size: 12.5px; font-weight: 500; }
+    .person-role { font-size: 11px; color: var(--text-muted); }
+
+    /* Bottom Control Dock (Google Meet Style) */
+    .meet-dock-wrap {
+      position: absolute;
+      bottom: 18px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .dock-side {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: rgba(31, 31, 31, 0.78);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+    }
+    .timer-mono { font-family: var(--font-mono); font-size: 12px; direction: ltr; }
+
+    .dock-center-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: rgba(31, 31, 31, 0.92);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
+      position: relative;
+    }
+
+    .ctl-btn {
+      height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.16s ease;
+    }
+    .ctl-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .ctl-btn.active {
+      background: rgba(217, 119, 87, 0.18);
+      border-color: rgba(217, 119, 87, 0.5);
+      color: #f4a489;
+    }
+    .ctl-btn.muted-off {
+      background: rgba(217, 79, 61, 0.18);
+      border-color: rgba(217, 79, 61, 0.45);
+      color: #ff8e7e;
+    }
+    .ctl-btn.end-call {
+      background: var(--danger);
+      border-color: transparent;
+      color: #fff;
+      padding: 0 18px;
+      font-weight: 600;
+    }
+    .ctl-btn.end-call:hover { background: var(--danger-hover); }
+
+    .dock-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-subtle);
+      margin: 0 2px;
+    }
+
+    .icon-btn-sm {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(31, 31, 31, 0.84);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.15s;
+    }
+    .icon-btn-sm:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .icon-btn-sm.active {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      background: var(--accent-glow);
+    }
+
+    /* Emoji Popover */
+    .emoji-popover {
+      position: absolute;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 6px 10px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      z-index: 40;
+    }
+    .emoji-popover.open { display: flex; }
+    .emoji-choice {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 0;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.14s, background 0.14s;
+    }
+    .emoji-choice:hover { background: var(--bg-surface); transform: scale(1.16); }
+
+    /* Left Call Overlay */
+    .left-call-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-main);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .left-call-overlay.open { display: flex; }
+
+    /* Toast */
+    .toast-pill {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-blue);
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 90;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div class="meet-shell">
+    <!-- On-Demand Floating Side Drawer (Closed by default for clean Google Meet layout) -->
+    <aside class="side-drawer" id="sideDrawer">
+      <div class="drawer-header">
+        <span class="drawer-title" id="drawerTitle">پیام‌های جلسه</span>
+        <button type="button" class="icon-btn-sm" id="closeDrawerBtn" style="width:30px;height:30px;" title="بستن">✕</button>
+      </div>
+
+      <!-- Chat Panel -->
+      <div class="panel-body active" data-panel="chat">
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg">
+            <div class="chat-msg-head">
+              <span class="chat-sender ai">Codex AI</span>
+              <span class="chat-time">16:12</span>
+            </div>
+            <div class="chat-bubble">معماری کامپوننت‌های جدید آماده بررسی است. Nova نتایج جستجو را همگام‌سازی کرده.</div>
+          </div>
+          <div class="chat-msg">
+            <div class="chat-msg-head">
+              <span class="chat-sender" style="color:#5ab890;">Nova Research</span>
+              <span class="chat-time">16:15</span>
+            </div>
+            <div class="chat-bubble">الگوهای استاندارد طراحی جمع‌آوری شد و در دسترس تیم ایجنت‌ها قرار گرفت.</div>
+          </div>
+        </div>
+        <form class="chat-composer-wrap" id="chatForm">
+          <div class="chat-composer">
+            <input type="text" id="chatInput" placeholder="ارسال پیام به ایجنت‌ها..." autocomplete="off">
+            <button type="submit" class="send-btn" title="ارسال">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- People / Agents Panel -->
+      <div class="panel-body" data-panel="people">
+        <div class="panel-scroll">
+          <div class="person-row">
+            <div class="person-info"><div class="person-dot" style="background:#d97757;">C</div><div><div class="person-name">Codex AI</div><div class="person-role">ایجنت کدنویسی · در حال صحبت</div></div></div>
+          </div>
+          <div class="person-row">
+            <div class="person-info"><div class="person-dot" style="background:#5ab890;">N</div><div><div class="person-name">Nova Research</div><div class="person-role">ایجنت پژوهش · ✋ دست بالا</div></div></div>
+          </div>
+          <div class="person-row">
+            <div class="person-info"><div class="person-dot" style="background:#e0a458;">P</div><div><div class="person-name">Pixel UI</div><div class="person-role">ایجنت طراحی رابط</div></div></div>
+          </div>
+          <div class="person-row">
+            <div class="person-info"><div class="person-dot" style="background:#6ca6d9;">A</div><div><div class="person-name">Atlas Data</div><div class="person-role">ایجنت تحلیل داده</div></div></div>
+          </div>
+          <div class="person-row">
+            <div class="person-info"><div class="person-dot" style="background:#d96b78;">E</div><div><div class="person-name">Echo QA</div><div class="person-role">ایجنت تست و امنیت</div></div></div>
+          </div>
+          <div class="person-row">
+            <div class="person-info"><div class="person-dot" style="background:#c8b69e;">O</div><div><div class="person-name">Orchestrator (شما)</div><div class="person-role">ایجنت هماهنگ‌کننده</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Panel -->
+      <div class="panel-body" data-panel="info">
+        <div class="panel-scroll">
+          <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:13px;font-weight:600;">اطلاعات اتاق ایجنت‌ها</div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
+              کد جلسه: <span dir="ltr" style="font-family:var(--font-mono);color:var(--accent-blue);">codex-ai-sync</span>
+            </div>
+            <button type="button" class="ctl-btn" id="copyLinkDrawerBtn" style="height:36px;font-size:12px;">کپی لینک جلسه</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Full-Bleed Video Stage -->
+    <main class="stage-container" id="stageContainer">
+      <div class="stage-grid" id="stageGrid">
+
+        <!-- 1. Codex AI (Terracotta #d97757 - Speaking) -->
+        <section class="agent-tile speaking tile-spotlight" data-agent="codex" data-color="#d97757" data-shape="squircle" data-mood="code">
+          <div class="tile-ambient" style="background:radial-gradient(320px 200px at 50% 45%, rgba(217,119,87,0.13), transparent 72%);"></div>
+          <div class="tile-top-bar">
+            <span class="hand-badge">✋ دست بالا</span>
+            <div class="tile-hover-actions">
+              <button type="button" class="tile-action-btn pin-tile-btn" title="بزرگ‌نمایی">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 01-1.11 1.79l-1.78.9A2 2 0 005 15.24V16a1 1 0 001 1h12a1 1 0 001-1v-.76a2 2 0 00-1.11-1.79l-1.78-.9A2 2 0 0115 10.76V7a1 1 0 011-1 2 2 0 000-4H8a2 2 0 000 4 1 1 0 011 1z"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="mascot-arena" data-mascot="codex"></div>
+          <div class="tile-bottom-bar">
+            <div class="nameplate"><span>Codex AI</span><span class="nameplate-role">· معماری و کد</span></div>
+            <div class="mic-pill active-wave"><div class="voice-bars"><span></span><span></span><span></span></div></div>
+          </div>
+        </section>
+
+        <!-- 2. Nova Research (Sage Mint #5ab890 - Hand Raised) -->
+        <section class="agent-tile hand-raised" data-agent="nova" data-color="#5ab890" data-shape="capsule" data-mood="search">
+          <div class="tile-ambient" style="background:radial-gradient(300px 190px at 50% 45%, rgba(90,184,144,0.11), transparent 72%);"></div>
+          <div class="tile-top-bar">
+            <span class="hand-badge">✋ دست بالا</span>
+            <div class="tile-hover-actions">
+              <button type="button" class="tile-action-btn pin-tile-btn" title="بزرگ‌نمایی">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 01-1.11 1.79l-1.78.9A2 2 0 005 15.24V16a1 1 0 001 1h12a1 1 0 001-1v-.76a2 2 0 00-1.11-1.79l-1.78-.9A2 2 0 0115 10.76V7a1 1 0 011-1 2 2 0 000-4H8a2 2 0 000 4 1 1 0 011 1z"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="mascot-arena" data-mascot="nova"></div>
+          <div class="tile-bottom-bar">
+            <div class="nameplate"><span>Nova Research</span><span class="nameplate-role">· پژوهش و وب</span></div>
+            <div class="mic-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path d="M19 10v2a7 7 0 01-14 0v-2"></path></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Pixel UI (Warm Amber #e0a458) -->
+        <section class="agent-tile" data-agent="pixel" data-color="#e0a458" data-shape="pillow" data-mood="thinking">
+          <div class="tile-ambient" style="background:radial-gradient(300px 190px at 50% 45%, rgba(224,164,88,0.11), transparent 72%);"></div>
+          <div class="tile-top-bar">
+            <span class="hand-badge">✋ دست بالا</span>
+            <div class="tile-hover-actions">
+              <button type="button" class="tile-action-btn pin-tile-btn" title="بزرگ‌نمایی">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 01-1.11 1.79l-1.78.9A2 2 0 005 15.24V16a1 1 0 001 1h12a1 1 0 001-1v-.76a2 2 0 00-1.11-1.79l-1.78-.9A2 2 0 0115 10.76V7a1 1 0 011-1 2 2 0 000-4H8a2 2 0 000 4 1 1 0 011 1z"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="mascot-arena" data-mascot="pixel"></div>
+          <div class="tile-bottom-bar">
+            <div class="nameplate"><span>Pixel UI</span><span class="nameplate-role">· طراحی رابط</span></div>
+            <div class="mic-pill muted">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"></line><path d="M9 9v3a3 3 0 005.12 2.12M15 9.34V4a3 3 0 00-5.94-.6"></path></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Atlas Data (Slate Blue #6ca6d9) -->
+        <section class="agent-tile" data-agent="atlas" data-color="#6ca6d9" data-shape="cube" data-mood="idle">
+          <div class="tile-ambient" style="background:radial-gradient(300px 190px at 50% 45%, rgba(108,166,217,0.10), transparent 72%);"></div>
+          <div class="tile-top-bar">
+            <span class="hand-badge">✋ دست بالا</span>
+            <div class="tile-hover-actions">
+              <button type="button" class="tile-action-btn pin-tile-btn" title="بزرگ‌نمایی">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 01-1.11 1.79l-1.78.9A2 2 0 005 15.24V16a1 1 0 001 1h12a1 1 0 001-1v-.76a2 2 0 00-1.11-1.79l-1.78-.9A2 2 0 0115 10.76V7a1 1 0 011-1 2 2 0 000-4H8a2 2 0 000 4 1 1 0 011 1z"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="mascot-arena" data-mascot="atlas"></div>
+          <div class="tile-bottom-bar">
+            <div class="nameplate"><span>Atlas Data</span><span class="nameplate-role">· تحلیل داده</span></div>
+            <div class="mic-pill muted">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"></line><path d="M9 9v3a3 3 0 005.12 2.12M15 9.34V4a3 3 0 00-5.94-.6"></path></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Echo QA (Muted Coral Rose #d96b78) -->
+        <section class="agent-tile" data-agent="echo" data-color="#d96b78" data-shape="dome" data-mood="happy">
+          <div class="tile-ambient" style="background:radial-gradient(300px 190px at 50% 45%, rgba(217,107,120,0.10), transparent 72%);"></div>
+          <div class="tile-top-bar">
+            <span class="hand-badge">✋ دست بالا</span>
+            <div class="tile-hover-actions">
+              <button type="button" class="tile-action-btn pin-tile-btn" title="بزرگ‌نمایی">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 01-1.11 1.79l-1.78.9A2 2 0 005 15.24V16a1 1 0 001 1h12a1 1 0 001-1v-.76a2 2 0 00-1.11-1.79l-1.78-.9A2 2 0 0115 10.76V7a1 1 0 011-1 2 2 0 000-4H8a2 2 0 000 4 1 1 0 011 1z"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="mascot-arena" data-mascot="echo"></div>
+          <div class="tile-bottom-bar">
+            <div class="nameplate"><span>Echo QA</span><span class="nameplate-role">· تست و امنیت</span></div>
+            <div class="mic-pill muted">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"></line><path d="M9 9v3a3 3 0 005.12 2.12M15 9.34V4a3 3 0 00-5.94-.6"></path></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Orchestrator / Self AI (Warm Sand #c8b69e) -->
+        <section class="agent-tile" id="selfTile" data-agent="self" data-color="#c8b69e" data-shape="crown" data-mood="idle">
+          <div class="tile-ambient" style="background:radial-gradient(300px 190px at 50% 45%, rgba(200,182,158,0.09), transparent 72%);"></div>
+          <div class="tile-top-bar">
+            <span class="hand-badge" id="selfHandBadge">✋ دست شما بالاست</span>
+            <div class="tile-hover-actions">
+              <button type="button" class="tile-action-btn pin-tile-btn" title="بزرگ‌نمایی">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 01-1.11 1.79l-1.78.9A2 2 0 005 15.24V16a1 1 0 001 1h12a1 1 0 001-1v-.76a2 2 0 00-1.11-1.79l-1.78-.9A2 2 0 0115 10.76V7a1 1 0 011-1 2 2 0 000-4H8a2 2 0 000 4 1 1 0 011 1z"></path></svg>
+              </button>
+            </div>
+          </div>
+          <div class="mascot-arena" data-mascot="self"></div>
+          <span class="cam-off-tag">دوربین ایجنت خاموش است</span>
+          <div class="tile-bottom-bar">
+            <div class="nameplate"><span>Orchestrator (شما)</span><span class="nameplate-role">· هماهنگ‌کننده</span></div>
+            <div class="mic-pill" id="selfMicPill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path d="M19 10v2a7 7 0 01-14 0v-2"></path></svg>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Screen Share Stage (Activated via Present Button) -->
+      <div class="screenshare-stage" id="screenshareStage">
+        <div class="screenshare-main">
+          <div class="screenshare-topbar">
+            <div style="display:flex;align-items:center;gap:8px;color:var(--text-primary);font-weight:500;">
+              <span style="width:8px;height:8px;border-radius:50%;background:#10b981;"></span>
+              در حال اشتراک‌گذاری صفحه: Codex Design System v4
+            </div>
+            <button type="button" class="ctl-btn" id="stopShareTopBtn" style="height:28px;font-size:11.5px;border-color:rgba(217,79,61,0.4);color:#ff8b7b;">توقف اشتراک</button>
+          </div>
+          <div class="screenshare-canvas">
+            <div class="share-sidebar-mock">
+              <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">فایل‌های ایجنت‌ها</div>
+              <div class="share-item active"><span>theme-tokens.css</span><span>●</span></div>
+              <div class="share-item"><span>AgentSquad.ts</span></div>
+              <div class="share-item"><span>MascotEngine.ts</span></div>
+            </div>
+            <div class="share-preview-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:13.5px;font-weight:600;">هماهنگی ایجنت‌های هوشمند</span>
+                <span style="font-size:11px;color:#10b981;">۶ ایجنت متصل</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                <div style="background:#191919;border:1px solid var(--border-strong);border-radius:10px;padding:12px;">
+                  <div style="font-size:12px;color:#d97757;font-weight:600;">Codex AI</div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">معماری و کدنویسی</div>
+                </div>
+                <div style="background:#191919;border:1px solid var(--border-strong);border-radius:10px;padding:12px;">
+                  <div style="font-size:12px;color:#5ab890;font-weight:600;">Nova Research</div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">جستجو و مستندات</div>
+                </div>
+                <div style="background:#191919;border:1px solid var(--border-strong);border-radius:10px;padding:12px;">
+                  <div style="font-size:12px;color:#e0a458;font-weight:600;">Pixel UI</div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">طراحی رابط کاربری</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screenshare-strip">
+          <div class="mini-tile" style="border-color:var(--accent-blue);"><span class="nameplate" style="position:absolute;bottom:8px;right:8px;">Codex AI</span><div style="width:44px;height:36px;border-radius:12px;background:#d97757;"></div></div>
+          <div class="mini-tile"><span class="nameplate" style="position:absolute;bottom:8px;right:8px;">Nova Research</span><div style="width:44px;height:36px;border-radius:16px;background:#5ab890;"></div></div>
+          <div class="mini-tile"><span class="nameplate" style="position:absolute;bottom:8px;right:8px;">Pixel UI</span><div style="width:44px;height:36px;border-radius:14px;background:#e0a458;"></div></div>
+          <div class="mini-tile"><span class="nameplate" style="position:absolute;bottom:8px;right:8px;">Orchestrator</span><div style="width:44px;height:36px;border-radius:12px;background:#c8b69e;"></div></div>
+        </div>
+      </div>
+
+      <!-- Live Captions Bar -->
+      <div class="captions-bar" id="captionsBar">
+        <span class="caption-speaker" id="captionSpeaker">Codex AI:</span>
+        <span class="caption-text" id="captionText">«تمام توکن‌های رابط کاربری با تم تیره همگام شد؛ Nova می‌تونی خروجی پژوهش رو اضافه کنی.»</span>
+      </div>
+
+      <!-- Google Meet Style Bottom Control Bar -->
+      <div class="meet-dock-wrap">
+        <div class="dock-side">
+          <div class="status-chip">
+            <span id="meetingTimer" class="timer-mono">16:24</span>
+            <span style="color:var(--border-strong);">|</span>
+            <span dir="ltr" style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-primary);">codex-ai-sync</span>
+          </div>
+        </div>
+
+        <div class="dock-center-pill">
+          <div class="emoji-popover" id="emojiPopover">
+            <button type="button" class="emoji-choice" data-emoji="👏">👏</button>
+            <button type="button" class="emoji-choice" data-emoji="❤️">❤️</button>
+            <button type="button" class="emoji-choice" data-emoji="🔥">🔥</button>
+            <button type="button" class="emoji-choice" data-emoji="👍">👍</button>
+            <button type="button" class="emoji-choice" data-emoji="🎉">🎉</button>
+            <button type="button" class="emoji-choice" data-emoji="😂">😂</button>
+          </div>
+
+          <button type="button" class="ctl-btn" id="micBtn" title="میکروفون">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path d="M19 10v2a7 7 0 01-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+            <span>صدا باز</span>
+          </button>
+
+          <button type="button" class="ctl-btn" id="camBtn" title="دوربین">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+            <span>دوربین باز</span>
+          </button>
+
+          <div class="dock-divider"></div>
+
+          <button type="button" class="ctl-btn" id="captionsBtn" title="زیرنویس زنده">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M7 15h4M13 15h4M7 11h10"></path></svg>
+          </button>
+
+          <button type="button" class="ctl-btn" id="emojiBtn" title="ارسال واکنش">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+          </button>
+
+          <button type="button" class="ctl-btn" id="handBtn" title="بلند کردن دست">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 00-2-2v0a2 2 0 00-2 2v0"></path><path d="M14 10V4a2 2 0 00-2-2v0a2 2 0 00-2 2v2"></path><path d="M10 10.5V6a2 2 0 00-2-2v0a2 2 0 00-2 2v8"></path><path d="M18 8a2 2 0 114 0v6a8 8 0 01-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 012.83-2.82L7 15"></path></svg>
+          </button>
+
+          <button type="button" class="ctl-btn" id="shareBtn" title="اشتراک‌گذاری صفحه">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line><polyline points="9 10 12 7 15 10"></polyline><line x1="12" y1="7" x2="12" y2="14"></line></svg>
+          </button>
+
+          <button type="button" class="ctl-btn" id="layoutToggleBtn" title="تغییر چیدمان (شبکه‌ای / تمرکز)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          </button>
+
+          <div class="dock-divider"></div>
+
+          <button type="button" class="ctl-btn end-call" id="endCallBtn" title="خروج از جلسه">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.68 13.31a16 16 0 003.41 2.6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7 2 2 0 011.72 2v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.42 19.42 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91"></path></svg>
+            <span>خروج</span>
+          </button>
+        </div>
+
+        <div class="dock-side">
+          <button type="button" class="icon-btn-sm" data-drawer-tab="info" title="اطلاعات جلسه">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          </button>
+          <button type="button" class="icon-btn-sm" data-drawer-tab="people" title="ایجنت‌های حاضر (۶)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg>
+          </button>
+          <button type="button" class="icon-btn-sm" data-drawer-tab="chat" title="پیام‌های جلسه">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Floating Reactions Layer -->
+    <div class="reactions-layer" id="reactionsLayer"></div>
+  </div>
+
+  <!-- Left Call Overlay -->
+  <div class="left-call-overlay" id="leftCallOverlay">
+    <h2 style="margin:0;font-size:20px;font-weight:600;">جلسه ایجنت‌ها به پایان رسید</h2>
+    <p style="margin:0;font-size:13px;color:var(--text-secondary);">گزارش فعالیت ایجنت‌ها ذخیره شد.</p>
+    <button type="button" class="ctl-btn active" id="rejoinBtn">بازگشت به جلسه</button>
+  </div>
+
+  <div class="toast-pill" id="toastPill">انجام شد</div>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+
+      // Toast helper
+      let toastTimer;
+      function showToast(msg) {
+        const t = $('toastPill');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      // Live meeting timer
+      let secs = 16 * 60 + 24;
+      setInterval(() => {
+        secs += 1;
+        const m = String(Math.floor(secs / 60)).padStart(2, '0');
+        const s = String(secs % 60).padStart(2, '0');
+        $('meetingTimer').textContent = `${m}:${s}`;
+      }, 1000);
+
+      // On-demand side drawer
+      const drawer = $('sideDrawer');
+      let currentTab = null;
+      const TITLES = { chat: 'پیام‌های جلسه', people: 'ایجنت‌های حاضر (۶)', info: 'اطلاعات جلسه' };
+
+      function toggleDrawer(tab) {
+        if (drawer.classList.contains('open') && currentTab === tab) {
+          drawer.classList.remove('open');
+          document.querySelectorAll('[data-drawer-tab]').forEach((b) => b.classList.remove('active'));
+          currentTab = null;
+          return;
+        }
+        currentTab = tab;
+        drawer.classList.add('open');
+        $('drawerTitle').textContent = TITLES[tab] || '';
+        document.querySelectorAll('[data-drawer-tab]').forEach((b) => b.classList.toggle('active', b.dataset.drawerTab === tab));
+        document.querySelectorAll('.panel-body').forEach((p) => p.classList.toggle('active', p.dataset.panel === tab));
+      }
+
+      document.querySelectorAll('[data-drawer-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => toggleDrawer(btn.dataset.drawerTab));
+      });
+      $('closeDrawerBtn').addEventListener('click', () => {
+        drawer.classList.remove('open');
+        document.querySelectorAll('[data-drawer-tab]').forEach((b) => b.classList.remove('active'));
+        currentTab = null;
+      });
+      $('copyLinkDrawerBtn').addEventListener('click', () => {
+        navigator.clipboard?.writeText('https://meet.codex.ir/codex-ai-sync');
+        showToast('لینک جلسه کپی شد');
+      });
+
+      // Layout toggle (Grid <-> Spotlight)
+      $('layoutToggleBtn').addEventListener('click', () => {
+        const isSpot = $('stageGrid').classList.toggle('layout-spotlight');
+        $('layoutToggleBtn').classList.toggle('active', isSpot);
+        showToast(isSpot ? 'نمای تمرکز فعال شد' : 'نمای شبکه‌ای فعال شد');
+      });
+
+      // Pin tile
+      document.querySelectorAll('.pin-tile-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tile = btn.closest('.agent-tile');
+          document.querySelectorAll('.agent-tile').forEach((t) => t.classList.remove('tile-spotlight'));
+          tile.classList.add('tile-spotlight');
+          if (!$('stageGrid').classList.contains('layout-spotlight')) {
+            $('stageGrid').classList.add('layout-spotlight');
+            $('layoutToggleBtn').classList.add('active');
+          }
+          showToast('ایجنت در نمای اصلی پین شد');
+        });
+      });
+
+      // Mic & Cam toggles
+      let micOn = true;
+      $('micBtn').addEventListener('click', () => {
+        micOn = !micOn;
+        $('micBtn').classList.toggle('muted-off', !micOn);
+        $('micBtn').querySelector('span').textContent = micOn ? 'صدا باز' : 'صدا بسته';
+        $('selfMicPill').classList.toggle('muted', !micOn);
+        showToast(micOn ? 'میکروفون روشن شد' : 'میکروفون بی‌صدا شد');
+      });
+
+      let camOn = true;
+      $('camBtn').addEventListener('click', () => {
+        camOn = !camOn;
+        $('camBtn').classList.toggle('muted-off', !camOn);
+        $('camBtn').querySelector('span').textContent = camOn ? 'دوربین باز' : 'دوربین بسته';
+        $('selfTile').classList.toggle('cam-off', !camOn);
+        showToast(camOn ? 'دوربین ایجنت روشن شد' : 'دوربین ایجنت خاموش شد');
+      });
+
+      // Hand raise
+      let handUp = false;
+      $('handBtn').addEventListener('click', () => {
+        handUp = !handUp;
+        $('handBtn').classList.toggle('active', handUp);
+        $('selfTile').classList.toggle('hand-raised', handUp);
+        showToast(handUp ? 'دست شما بالا رفت' : 'دست شما پایین آمد');
+      });
+
+      // Live Captions
+      const captionLines = [
+        ['Codex AI:', '«تمام توکن‌های رابط کاربری با تم تیره همگام شد؛ Nova می‌تونی خروجی پژوهش رو اضافه کنی.»'],
+        ['Nova Research:', '«منابع و ساختار چیدمان گوگل میت بررسی و روی گرید جدید اعمال شد.»'],
+        ['Pixel UI:', '«کاراکترهای اختصاصی هر ۶ ایجنت با انیمیشن تنفس و پلک‌زدن آماده است.»']
+      ];
+      let capIdx = 0, capTimer = null;
+      $('captionsBtn').addEventListener('click', () => {
+        const active = $('captionsBtn').classList.toggle('active');
+        $('captionsBar').classList.toggle('visible', active);
+        if (active) {
+          capTimer = setInterval(() => {
+            capIdx = (capIdx + 1) % captionLines.length;
+            $('captionSpeaker').textContent = captionLines[capIdx][0];
+            $('captionText').textContent = captionLines[capIdx][1];
+          }, 4200);
+        } else {
+          clearInterval(capTimer);
+        }
+      });
+
+      // Screen Share
+      function toggleShare(force) {
+        const next = typeof force === 'boolean' ? force : !$('stageContainer').classList.contains('sharing');
+        $('stageContainer').classList.toggle('sharing', next);
+        $('shareBtn').classList.toggle('active', next);
+        showToast(next ? 'اشتراک‌گذاری صفحه آغاز شد' : 'اشتراک‌گذاری متوقف شد');
+      }
+      $('shareBtn').addEventListener('click', () => toggleShare());
+      $('stopShareTopBtn').addEventListener('click', () => toggleShare(false));
+
+      // Emoji Reactions
+      $('emojiBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        $('emojiPopover').classList.toggle('open');
+      });
+      document.addEventListener('click', () => $('emojiPopover').classList.remove('open'));
+      document.querySelectorAll('.emoji-choice').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const el = document.createElement('div');
+          el.className = 'floating-reaction';
+          el.style.left = (28 + Math.random() * 44) + '%';
+          el.innerHTML = `<span>${btn.dataset.emoji}</span><span class="sender">Orchestrator</span>`;
+          $('reactionsLayer').appendChild(el);
+          setTimeout(() => el.remove(), 2500);
+        });
+      });
+
+      // Chat Submit
+      $('chatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = $('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = '';
+        const list = $('chatMessages');
+        const msg = document.createElement('div');
+        msg.className = 'chat-msg self';
+        msg.innerHTML = `<div class="chat-msg-head"><span class="chat-sender">Orchestrator (شما)</span><span class="chat-time">الان</span></div><div class="chat-bubble"></div>`;
+        msg.querySelector('.chat-bubble').textContent = text;
+        list.appendChild(msg);
+        list.scrollTop = list.scrollHeight;
+      });
+
+      // End Call / Rejoin
+      $('endCallBtn').addEventListener('click', () => $('leftCallOverlay').classList.add('open'));
+      $('rejoinBtn').addEventListener('click', () => $('leftCallOverlay').classList.remove('open'));
+
+      // =========================================================
+      // Multi-Agent Procedural Mascot Engine (6 Unique Characters)
+      // =========================================================
+      const SHAPE_GENERATORS = {
+        squircle: (b) =>
+          `M72 77 C102 ${77 - b} 158 ${77 - b} 188 77 C203 77 214 86 214 101 ` +
+          `C${214 + b} 117 ${214 + b} 133 214 149 C214 164 203 173 188 173 ` +
+          `C158 ${173 + b} 102 ${173 + b} 72 173 C57 173 46 164 46 149 ` +
+          `C${46 - b} 133 ${46 - b} 117 46 101 C46 86 57 77 72 77Z`,
+        capsule: (b) =>
+          `M78 70 C106 ${66 - b} 154 ${66 - b} 182 70 C200 72 210 86 210 104 ` +
+          `C${211 + b} 120 ${211 + b} 138 210 152 C208 166 196 175 180 175 ` +
+          `C154 ${176 + b} 106 ${176 + b} 80 175 C64 175 52 166 50 152 ` +
+          `C${49 - b} 138 ${49 - b} 120 50 104 C50 86 60 72 78 70Z`,
+        pillow: (b) =>
+          `M68 80 C104 ${73 - b} 156 ${73 - b} 192 80 C208 83 216 96 216 114 ` +
+          `C${217 + b} 126 ${217 + b} 138 215 150 C212 165 200 174 184 174 ` +
+          `C154 ${175 + b} 106 ${175 + b} 76 174 C60 174 48 165 45 150 ` +
+          `C${43 - b} 138 ${43 - b} 126 44 114 C44 96 52 83 68 80Z`,
+        cube: (b) =>
+          `M66 76 C102 ${75 - b} 158 ${75 - b} 194 76 C206 76 214 84 214 96 ` +
+          `C${215 + b} 116 ${215 + b} 134 214 154 C214 166 206 174 194 174 ` +
+          `C158 ${175 + b} 102 ${175 + b} 66 174 C54 174 46 166 46 154 ` +
+          `C${45 - b} 134 ${45 - b} 116 46 96 C46 84 54 76 66 76Z`,
+        dome: (b) =>
+          `M84 72 C110 ${65 - b} 150 ${65 - b} 176 72 C200 79 214 98 214 122 ` +
+          `C${215 + b} 136 ${214 + b} 148 212 158 C208 169 196 174 180 174 ` +
+          `C152 ${175 + b} 108 ${175 + b} 80 174 C64 174 52 169 48 158 ` +
+          `C${46 - b} 148 ${45 - b} 136 46 122 C46 98 60 79 84 72Z`,
+        crown: (b) =>
+          `M74 78 C104 ${74 - b} 156 ${74 - b} 186 78 C203 80 214 90 214 106 ` +
+          `C${215 + b} 120 ${215 + b} 134 214 148 C212 164 201 173 185 173 ` +
+          `C155 ${174 + b} 105 ${174 + b} 75 173 C59 173 48 164 46 148 ` +
+          `C${45 - b} 134 ${45 - b} 120 46 106 C46 90 57 80 74 78Z`
+      };
+
+      const CREST_PATHS = {
+        squircle: 'M82 80 C86 67 92 63 103 63 L157 63 C168 63 174 67 178 80 Z',
+        capsule: 'M126 67 L126 51 M126 46 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0',
+        pillow: 'M130 50 L137 64 L130 74 L123 64 Z',
+        cube: 'M88 76 L88 61 M172 76 L172 61 M88 57 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M172 57 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0',
+        dome: 'M100 66 Q130 53 160 66',
+        crown: 'M108 77 L116 61 L130 70 L144 61 L152 77 Z'
+      };
+
+      const MOODS = {
+        idle: [30, 24, 142],
+        thinking: [28, 24, 146],
+        search: [30, 22, 136],
+        code: [22, 86, 174],
+        happy: [30, 24, 104]
+      };
+
+      let pointerX = 0, pointerY = 0;
+      const agents = [];
+
+      document.querySelectorAll('.agent-tile').forEach((tile, idx) => {
+        const color = tile.dataset.color;
+        const shapeKey = tile.dataset.shape;
+        const initMood = tile.dataset.mood || 'idle';
+        const arena = tile.querySelector('.mascot-arena');
+        const uid = 'm' + idx;
+
+        const isStrokeCrest = shapeKey === 'capsule' || shapeKey === 'cube' || shapeKey === 'dome';
+
+        arena.innerHTML = `
+          <svg class="mascot-svg" viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="sh_${uid}">
+                <stop offset="0%" stop-color="var(--tm-shadow)" />
+                <stop offset="100%" stop-color="transparent" />
+              </radialGradient>
+            </defs>
+            <ellipse class="m-shadow" cx="130" cy="186" rx="86" ry="7" fill="url(#sh_${uid})" />
+            <g class="m-badge" opacity="0" stroke="${color}" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+              <g data-icon="thinking" style="display:none" fill="${color}" stroke="none"><circle class="tri" r="3.5"/><circle class="tri" r="3.5"/><circle class="tri" r="3.5"/></g>
+              <g data-icon="search" style="display:none"><g transform="scale(1.35) translate(-12 -12)"><circle pathLength="100" cx="12" cy="12" r="10"/><path pathLength="100" d="M2 12h20"/></g></g>
+              <g data-icon="code" style="display:none"><g transform="scale(1.35) translate(-12 -12)"><polyline pathLength="100" points="16 18 22 12 16 6"/><polyline pathLength="100" points="8 6 2 12 8 18"/></g></g>
+              <g data-icon="happy" style="display:none"><g transform="scale(1.35) translate(-12 -12)"><path pathLength="100" d="M20 6 9 17l-5-5"/></g></g>
+            </g>
+            <g class="m-body">
+              <path class="m-crest" d="${CREST_PATHS[shapeKey]}" ${isStrokeCrest ? `stroke="${color}" stroke-width="5" stroke-linecap="round"` : `fill="${color}" stroke="var(--tm-line)" stroke-width="4" stroke-linejoin="round"`} />
+              <path class="m-shape" fill="${color}" stroke="var(--tm-line)" stroke-width="4.5" stroke-linejoin="round" />
+              <g fill="var(--tm-eye)">
+                <rect class="m-eye-l" width="16" />
+                <rect class="m-eye-r" width="16" />
+              </g>
+              <g class="m-arcs" stroke="var(--tm-eye)" stroke-width="6.5" stroke-linecap="round" opacity="0">
+                <path d="M92 124 Q102 110 112 124" /><path d="M148 124 Q158 110 168 124" />
+              </g>
+            </g>
+            <g stroke="var(--tm-line)" stroke-width="2.5">
+              <rect class="m-hand-l" fill="${color}" x="-12" y="-11" width="24" height="22" rx="9" />
+              <rect class="m-hand-r" fill="${color}" x="-12" y="-11" width="24" height="22" rx="9" />
+            </g>
+          </svg>
+        `;
+
+        const agent = {
+          arena,
+          shapeKey,
+          mood: initMood,
+          shown: '',
+          body: arena.querySelector('.m-body'),
+          shape: arena.querySelector('.m-shape'),
+          shadow: arena.querySelector('.m-shadow'),
+          badge: arena.querySelector('.m-badge'),
+          arcs: arena.querySelector('.m-arcs'),
+          eyes: [arena.querySelector('.m-eye-l'), arena.querySelector('.m-eye-r')],
+          hands: [arena.querySelector('.m-hand-l'), arena.querySelector('.m-hand-r')],
+          icons: arena.querySelectorAll('[data-icon]'),
+          eh: 30, hx: 24, hy: 142, cgx: 0, cgy: 0,
+          pop: 0, popV: 0, press: 0, pressV: 0,
+          blinkAt: 1400 + idx * 750,
+          phase: idx * 1.15
+        };
+
+        const moodCycle = ['idle', 'thinking', 'code', 'search', 'happy'];
+        arena.addEventListener('pointerdown', () => {
+          agent.pressV -= 0.45;
+          const next = moodCycle[(moodCycle.indexOf(agent.mood) + 1) % moodCycle.length];
+          agent.mood = next;
+        });
+
+        agents.push(agent);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+      });
+
+      let last = performance.now();
+      function tick(now) {
+        const dt = Math.min(Math.max((now - last) / 1000, 0), 0.025);
+        last = now;
+        const ease = 1 - Math.exp(-dt * 10);
+
+        for (const a of agents) {
+          if (a.mood !== a.shown) {
+            a.shown = a.mood; a.pop = 0; a.popV = 0;
+            a.icons.forEach((ic) => { ic.style.display = ic.dataset.icon === a.mood ? '' : 'none'; });
+          }
+          const wave = (speed, ph = 0) => Math.sin(now / speed + ph + a.phase);
+          const r = a.arena.getBoundingClientRect();
+          const tx = r.width ? Math.max(-1, Math.min(1, (pointerX - r.left - r.width / 2) / 360)) * 5 : 0;
+          const ty = r.height ? Math.max(-1, Math.min(1, (pointerY - r.top - r.height / 2) / 300)) * 3 : 0;
+
+          const [gx, gy] = a.mood === 'thinking' ? [6 + wave(900) * 2, -6]
+            : a.mood === 'code' ? [wave(210) * 5, 4]
+            : a.mood === 'search' ? [wave(420) * 7, -3]
+            : [tx, ty];
+
+          const [geh, ghx, ghy] = MOODS[a.mood] || MOODS.idle;
+          a.eh += (geh - a.eh) * ease;
+          a.hx += (ghx - a.hx) * ease;
+          a.hy += (ghy - a.hy) * ease;
+          a.cgx += (gx - a.cgx) * ease;
+          a.cgy += (gy - a.cgy) * ease;
+
+          a.pressV += (-a.press * 200 - a.pressV * 24) * dt;
+          a.press += a.pressV * dt;
+          a.popV += (((a.mood === 'idle' ? 0 : 1) - a.pop) * 240 - a.popV * 18) * dt;
+          a.pop += a.popV * dt;
+
+          const p = now - a.blinkAt;
+          let lid = 1;
+          if (p >= 220) a.blinkAt = now + 3200 + Math.random() * 2800;
+          else if (p > 0) lid = p < 80 ? 1 - p / 80 : 1 - (1 - (p - 80) / 140) ** 2;
+
+          const stretch = a.press + wave(780) * 0.01;
+          const sx = 1 - stretch * 0.6;
+          a.body.setAttribute('transform', `translate(130 173) scale(${sx} ${1 + stretch}) translate(-130 -173)`);
+          a.shape.setAttribute('d', SHAPE_GENERATORS[a.shapeKey](1.2 - a.press * 8));
+          a.shadow.setAttribute('transform', `translate(130 186) scale(${sx}) translate(-130 -186)`);
+
+          const h = Math.max(4, a.eh * lid);
+          a.eyes.forEach((el, i) => {
+            el.setAttribute('x', 93 + i * 58 + a.cgx);
+            el.setAttribute('y', 120 + (30 - h) * 0.2 + a.cgy - h / 2);
+            el.setAttribute('height', h);
+            el.setAttribute('rx', Math.min(8, h / 2));
+            el.setAttribute('opacity', a.mood === 'happy' ? 0 : 1);
+          });
+          a.arcs.setAttribute('opacity', a.mood === 'happy' ? 1 : 0);
+
+          a.badge.setAttribute('opacity', a.mood === 'idle' ? 0 : Math.max(0, Math.min(1, a.pop * 1.4)));
+          a.badge.setAttribute('transform', `translate(130 ${62 - 34 * a.pop + wave(600) * 2}) scale(${Math.max(0, a.pop)})`);
+
+          a.hands.forEach((el, i) => {
+            const side = i ? 1 : -1;
+            let y = a.hy + wave(750, side) * 3;
+            if (a.mood === 'code') y = a.hy - Math.max(0, wave(75) * side) * 10;
+            if (a.mood === 'happy') y = a.hy + wave(180, side) * 5;
+            if (a.mood === 'thinking' && i) y -= 22 + wave(600) * 5;
+            if (a.mood === 'search') y += wave(420, side) * 7;
+            el.setAttribute('transform', `translate(${i ? 260 - a.hx : a.hx} ${y})`);
+          });
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+
+
+</body></html>
