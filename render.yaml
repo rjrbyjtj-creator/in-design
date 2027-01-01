@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: replik-meet-api
+    runtime: docker
+    rootDir: meet-backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    plan: starter
+    envVars:
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://rjrbyjtj-creator.github.io
