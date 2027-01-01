@@ -1526,6 +1526,7 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
   </style>
+  <meta name="meet-api-base" content="">
 </head>
 <body>
   <div class="meet-shell">
@@ -1719,7 +1720,7 @@
           <span class="cam-off-tag">دوربین ایجنت خاموش است</span>
           <div class="tile-bottom-bar">
             <div class="nameplate"><span>Orchestrator (شما)</span><span class="nameplate-role">· هماهنگ‌کننده</span></div>
-            <div class="mic-pill" id="selfMicPill">
+            <div class="mic-pill muted" id="selfMicPill">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path d="M19 10v2a7 7 0 01-14 0v-2"></path></svg>
             </div>
           </div>
@@ -1802,7 +1803,7 @@
 
           <button type="button" class="ctl-btn" id="micBtn" title="میکروفون">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path d="M19 10v2a7 7 0 01-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
-            <span>صدا باز</span>
+            <span>میکروفون خاموش</span>
           </button>
 
           <button type="button" class="ctl-btn" id="camBtn" title="دوربین">
@@ -2245,5 +2246,145 @@
     })();
   </script>
 
+
+
+  <!-- LiveKit voice bridge; the existing meeting UI and mascot engine remain intact. -->
+  <script type="module">
+    const apiBase = (document.querySelector('meta[name="meet-api-base"]')?.content || '').trim().replace(/\/$/, '') || window.location.origin;
+    const roomName = 'codex-ai-sync';
+    const micButton = document.getElementById('micBtn');
+    const endButton = document.getElementById('endCallBtn');
+    const rejoinButton = document.getElementById('rejoinBtn');
+    let liveRoom = null;
+    let micEnabled = false;
+    let livekitModule = null;
+
+    const toast = (message) => {
+      const node = document.getElementById('toastPill');
+      if (!node) return;
+      node.textContent = message;
+      node.classList.add('show');
+      window.setTimeout(() => node.classList.remove('show'), 2600);
+    };
+
+    function setMicUI(enabled) {
+      micEnabled = enabled;
+      micButton?.classList.toggle('muted-off', !enabled);
+      const label = micButton?.querySelector('span');
+      if (label) label.textContent = enabled ? 'میکروفون روشن' : 'میکروفون خاموش';
+      document.getElementById('selfMicPill')?.classList.toggle('muted', !enabled);
+    }
+
+    function agentTileFor(identity) {
+      const key = String(identity || '').toLowerCase();
+      if (key.includes('laira') || key.includes('codex') || key.includes('agent-1')) return document.querySelector('[data-agent="codex"]');
+      if (key.includes('loki') || key.includes('nova') || key.includes('agent-2')) return document.querySelector('[data-agent="nova"]');
+      return null;
+    }
+
+    function attachRemoteTrack(track, participant) {
+      if (!track || track.kind !== 'audio') return;
+      const audio = track.attach();
+      audio.autoplay = true;
+      audio.dataset.participant = participant.identity;
+      audio.style.display = 'none';
+      document.body.appendChild(audio);
+    }
+
+    async function connectRoom() {
+      if (liveRoom?.state === 'connected') return liveRoom;
+      const response = await fetch(apiBase + '/api/meet/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          room: roomName,
+          identity: 'host-' + (window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2)),
+          display_name: 'Orchestrator'
+        })
+      });
+      if (!response.ok) {
+        const detail = await response.json().catch(() => ({}));
+        throw new Error(detail.detail || 'دریافت مجوز اتصال ناموفق بود؛ تنظیمات بک‌اند را بررسی کن.');
+      }
+      const credentials = await response.json();
+      if (!credentials.url || !credentials.token) throw new Error('پاسخ بک‌اند ناقص است: آدرس LiveKit یا توکن وجود ندارد.');
+      if (!livekitModule) livekitModule = await import('https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/dist/livekit-client.esm.mjs');
+      const { Room, RoomEvent } = livekitModule;
+      liveRoom = new Room({ adaptiveStream: true, dynacast: true });
+      liveRoom.on(RoomEvent.TrackSubscribed, (track, publication, participant) => attachRemoteTrack(track, participant));
+      liveRoom.on(RoomEvent.TrackUnsubscribed, (track) => track.detach().forEach((node) => node.remove()));
+      liveRoom.on(RoomEvent.ParticipantConnected, (participant) => {
+        const tile = agentTileFor(participant.identity);
+        if (tile) {
+          tile.dataset.livekitIdentity = participant.identity;
+          tile.classList.add('connected');
+        }
+      });
+      liveRoom.on(RoomEvent.ParticipantDisconnected, (participant) => {
+        const tile = agentTileFor(participant.identity);
+        if (tile) tile.classList.remove('connected', 'speaking');
+      });
+      liveRoom.on(RoomEvent.ActiveSpeakersChanged, (speakers) => {
+        document.querySelectorAll('.agent-tile[data-livekit-identity]').forEach((tile) => tile.classList.remove('speaking'));
+        speakers.forEach((speaker) => agentTileFor(speaker.identity)?.classList.add('speaking'));
+      });
+      liveRoom.on(RoomEvent.Disconnected, () => {
+        liveRoom = null;
+        setMicUI(false);
+      });
+      await liveRoom.connect(credentials.url, credentials.token);
+      toast('به اتاق صوتی متصل شدی');
+      return liveRoom;
+    }
+
+    async function setMicrophone(enabled) {
+      const room = await connectRoom();
+      await room.localParticipant.setMicrophoneEnabled(enabled);
+      setMicUI(enabled);
+      toast(enabled ? 'میکروفون فعال شد' : 'میکروفون بی‌صدا شد');
+    }
+
+    micButton?.addEventListener('click', async (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      try {
+        await setMicrophone(!micEnabled);
+      } catch (error) {
+        console.error('[meet] microphone error:', error);
+        toast(error.message || 'اتصال صوتی برقرار نشد');
+      }
+    }, true);
+
+    endButton?.addEventListener('click', async () => {
+      if (liveRoom) {
+        await liveRoom.disconnect();
+        liveRoom = null;
+      }
+      setMicUI(false);
+    }, true);
+
+    rejoinButton?.addEventListener('click', async () => {
+      try {
+        await connectRoom();
+      } catch (error) {
+        console.error('[meet] reconnect error:', error);
+        toast(error.message || 'اتصال مجدد ناموفق بود');
+      }
+    });
+
+    document.getElementById('chatForm')?.addEventListener('submit', async () => {
+      const message = document.getElementById('chatInput')?.value?.trim();
+      if (!message || !liveRoom?.localParticipant) return;
+      try {
+        const payload = new TextEncoder().encode(JSON.stringify({ type: 'chat', text: message, sender: 'Orchestrator' }));
+        await liveRoom.localParticipant.publishData(payload, { reliable: true });
+      } catch (error) {
+        console.warn('[meet] chat broadcast failed:', error);
+      }
+    }, true);
+
+    window.addEventListener('beforeunload', () => { if (liveRoom) liveRoom.disconnect(); });
+    window.meetLiveKit = { connect: connectRoom, disconnect: () => liveRoom?.disconnect(), setMicrophone };
+  </script>
 
 </body></html>
