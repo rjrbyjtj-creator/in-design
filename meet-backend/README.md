@@ -7,7 +7,7 @@
 - API صدور توکن LiveKit در سرور پیاده‌سازی شده است؛ Secret به مرورگر ارسال نمی‌شود.
 - رابط `codex_meet.html` به این API متصل شده و پس از مجوز، صدای میکروفون را از طریق LiveKit منتشر می‌کند و صدای ترک‌های ورودی را پخش می‌کند.
 - اتصال کاربر به اتاق صوتی قابل آزمایش است.
-- **Workerهای دو ایجنت هنوز در این مرحله متصل نشده‌اند.** تا راه‌اندازی Workerهای Agora، حضور و پاسخ صوتی Laira و Loki فعال نخواهد بود. رابط نمایشی موجود حفظ شده و اتصال واقعی ایجنت‌ها مرحله بعدی است.
+- دو Worker مجزای Agora برای Laira و Loki در Blueprint Render تعریف شده‌اند و API هنگام ورود کاربر هر دو را به اتاق dispatch می‌کند. فعال شدن پاسخ صوتی منوط به Deploy موفق Workerها و وارد کردن URLهای Gateway معتبر آن‌هاست.
 
 ## معماری هدف
 
@@ -21,7 +21,7 @@ codex_meet.html -> REPLIK Meet API (Render) -> صدور JWT
                        Laira + Loki
 ```
 
-پروژه متن‌باز منتخب برای ارکستراسیون دو ایجنت: [Agora](https://github.com/0xyg3n/Agora) با مجوز MIT. این پوشه لایه API مستقل و مخصوص این مخزن است؛ کد upstream Agora در این commit کپی نشده است.
+پروژه متن‌باز منتخب برای ارکستراسیون دو ایجنت: [Agora](https://github.com/0xyg3n/Agora) با مجوز MIT. این پوشه لایه API مستقل و مخصوص این مخزن است. ایمیج Worker در زمان Build، کد Agora را از upstream و روی commit ثابت `d731f3063db98be8fbd747c59739b9bdef977b7c` دریافت می‌کند؛ سورس upstream در این مخزن کپی نشده است.
 
 ## اجرای محلی
 
@@ -47,6 +47,6 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 
 ## Render و WebRTC
 
-فایل `render.yaml` سرویس API را از این پوشه می‌سازد. کلیدها را فقط در Environment سرویس Render وارد کن، نه در Git یا چت.
+فایل `render.yaml` سرویس API و دو Background Worker مجزا را از این پوشه می‌سازد. Workerها از ایمیج `agents.Dockerfile` استفاده می‌کنند و هرکدام با `AGENT_NAME` متفاوت اجرا می‌شوند. کلیدها و URLهای Gateway را فقط در Environment سرویس‌های Render وارد کن، نه در Git یا چت. Workerها Background Worker با پلن Starter هستند و ممکن است هزینه داشته باشند؛ پیش از تأیید Blueprint، هزینه‌های نمایش‌داده‌شده Render را بررسی کن.
 
 Render برای API مناسب است، اما این API جایگزین سرور رسانه WebRTC نیست. برای رسانه از LiveKit Cloud یا میزبان مستقل سازگار با UDP/WebRTC استفاده کن. Workerهای Agora در مرحله بعد به‌صورت سرویس جداگانه به همین اتاق LiveKit وصل می‌شوند.
