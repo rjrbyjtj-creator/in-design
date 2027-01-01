@@ -5,7 +5,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <style data-stitch-css-vh="a097e4d267d6f5c3===
+  <style data-stitch-css-vh="917bca4f0e59eea2===
     *, *::before, *::after { box-sizing: border-box; }
 
     :root {
@@ -70,7 +70,7 @@
       height: 100%;
       display: flex;
       flex-direction: column;
-      padding: 20px 24px 96px 24px;
+      padding: 12px 16px 72px 16px;
       position: relative;
     }
 
@@ -80,7 +80,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-template-rows: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 10px;
       transition: all 0.25s ease;
     }
 
@@ -224,8 +224,8 @@
     .mascot-arena {
       position: relative;
       z-index: 2;
-      width: 204px;
-      height: 168px;
+      width: clamp(104px, 17vh, 148px);
+      height: clamp(86px, 14vh, 122px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -234,8 +234,8 @@
     }
 
     .mascot-svg {
-      width: 196px;
-      height: 160px;
+      width: 100%;
+      height: 100%;
       overflow: visible;
     }
 
@@ -247,7 +247,7 @@
     .cam-off-tag {
       display: none;
       position: absolute;
-      bottom: 52px;
+      bottom: 40px;
       z-index: 4;
       font-size: 11px;
       color: var(--text-muted);
@@ -261,9 +261,9 @@
     /* Minimal Top Badges (Only Hand Raise or Hover Pin) */
     .tile-top-bar {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
+      top: 10px;
+      left: 10px;
+      right: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -317,9 +317,9 @@
     /* Clean Bottom-corner Nameplate + Mic */
     .tile-bottom-bar {
       position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -578,9 +578,9 @@
     /* Bottom Control Dock (Google Meet Style) */
     .meet-dock-wrap {
       position: absolute;
-      bottom: 18px;
-      left: 24px;
-      right: 24px;
+      bottom: 12px;
+      left: 16px;
+      right: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -591,54 +591,54 @@
     .dock-side {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       pointer-events: auto;
     }
 
     .status-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      height: 36px;
-      padding: 0 12px;
+      gap: 7px;
+      height: 34px;
+      padding: 0 10px;
       border-radius: 10px;
       background: rgba(31, 31, 31, 0.78);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       backdrop-filter: blur(10px);
     }
-    .timer-mono { font-family: var(--font-mono); font-size: 12px; direction: ltr; }
+    .timer-mono { font-family: var(--font-mono); font-size: 11.5px; direction: ltr; }
 
     .dock-center-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 20px;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 16px;
       background: rgba(31, 31, 31, 0.92);
       border: 1px solid var(--border-strong);
       backdrop-filter: blur(18px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
       pointer-events: auto;
       position: relative;
     }
 
     .ctl-btn {
-      height: 44px;
-      min-width: 44px;
-      padding: 0 12px;
-      border-radius: 13px;
+      height: 38px;
+      min-width: 38px;
+      padding: 0 10px;
+      border-radius: 11px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       transition: all 0.16s ease;
     }
@@ -661,21 +661,21 @@
       background: var(--danger);
       border-color: transparent;
       color: #fff;
-      padding: 0 18px;
+      padding: 0 14px;
       font-weight: 600;
     }
     .ctl-btn.end-call:hover { background: var(--danger-hover); }
 
     .dock-divider {
       width: 1px;
-      height: 24px;
+      height: 22px;
       background: var(--border-subtle);
       margin: 0 2px;
     }
 
     .icon-btn-sm {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       border: 1px solid var(--border-subtle);
       background: rgba(31, 31, 31, 0.84);
@@ -700,7 +700,7 @@
     /* Emoji Popover */
     .emoji-popover {
       position: absolute;
-      bottom: 66px;
+      bottom: 58px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--bg-sidebar);
@@ -830,7 +830,7 @@
       height: 100%;
       display: flex;
       flex-direction: column;
-      padding: 20px 24px 96px 24px;
+      padding: 12px 16px 72px 16px;
       position: relative;
     }
 
@@ -840,7 +840,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-template-rows: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 10px;
       transition: all 0.25s ease;
     }
 
@@ -984,8 +984,8 @@
     .mascot-arena {
       position: relative;
       z-index: 2;
-      width: 204px;
-      height: 168px;
+      width: clamp(104px, 174px, 148px);
+      height: clamp(86px, 143px, 122px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -994,8 +994,8 @@
     }
 
     .mascot-svg {
-      width: 196px;
-      height: 160px;
+      width: 100%;
+      height: 100%;
       overflow: visible;
     }
 
@@ -1007,7 +1007,7 @@
     .cam-off-tag {
       display: none;
       position: absolute;
-      bottom: 52px;
+      bottom: 40px;
       z-index: 4;
       font-size: 11px;
       color: var(--text-muted);
@@ -1021,9 +1021,9 @@
     /* Minimal Top Badges (Only Hand Raise or Hover Pin) */
     .tile-top-bar {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
+      top: 10px;
+      left: 10px;
+      right: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1077,9 +1077,9 @@
     /* Clean Bottom-corner Nameplate + Mic */
     .tile-bottom-bar {
       position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1338,9 +1338,9 @@
     /* Bottom Control Dock (Google Meet Style) */
     .meet-dock-wrap {
       position: absolute;
-      bottom: 18px;
-      left: 24px;
-      right: 24px;
+      bottom: 12px;
+      left: 16px;
+      right: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1351,54 +1351,54 @@
     .dock-side {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       pointer-events: auto;
     }
 
     .status-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      height: 36px;
-      padding: 0 12px;
+      gap: 7px;
+      height: 34px;
+      padding: 0 10px;
       border-radius: 10px;
       background: rgba(31, 31, 31, 0.78);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       backdrop-filter: blur(10px);
     }
-    .timer-mono { font-family: var(--font-mono); font-size: 12px; direction: ltr; }
+    .timer-mono { font-family: var(--font-mono); font-size: 11.5px; direction: ltr; }
 
     .dock-center-pill {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 20px;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 16px;
       background: rgba(31, 31, 31, 0.92);
       border: 1px solid var(--border-strong);
       backdrop-filter: blur(18px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
       pointer-events: auto;
       position: relative;
     }
 
     .ctl-btn {
-      height: 44px;
-      min-width: 44px;
-      padding: 0 12px;
-      border-radius: 13px;
+      height: 38px;
+      min-width: 38px;
+      padding: 0 10px;
+      border-radius: 11px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       transition: all 0.16s ease;
     }
@@ -1421,21 +1421,21 @@
       background: var(--danger);
       border-color: transparent;
       color: #fff;
-      padding: 0 18px;
+      padding: 0 14px;
       font-weight: 600;
     }
     .ctl-btn.end-call:hover { background: var(--danger-hover); }
 
     .dock-divider {
       width: 1px;
-      height: 24px;
+      height: 22px;
       background: var(--border-subtle);
       margin: 0 2px;
     }
 
     .icon-btn-sm {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       border: 1px solid var(--border-subtle);
       background: rgba(31, 31, 31, 0.84);
@@ -1460,7 +1460,7 @@
     /* Emoji Popover */
     .emoji-popover {
       position: absolute;
-      bottom: 66px;
+      bottom: 58px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--bg-sidebar);
