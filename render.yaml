@@ -5,7 +5,7 @@ services:
     rootDir: meet-backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
-    plan: starter
+    plan: free
     envVars:
       - key: LIVEKIT_URL
         sync: false
