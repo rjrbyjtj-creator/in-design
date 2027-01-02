@@ -1,0 +1,81 @@
+services:
+  - type: web
+    name: replik-meet-api
+    runtime: docker
+    rootDir: meet-backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    plan: free
+    envVars:
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://rjrbyjtj-creator.github.io
+
+  - type: worker
+    name: replik-meet-laira
+    runtime: docker
+    rootDir: meet-backend
+    dockerfilePath: ./agents.Dockerfile
+    plan: starter
+    envVars:
+      - key: AGENT_NAME
+        value: Laira
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: ACP_ENABLED
+        value: "true"
+      - key: ACP_LAIRA_URL
+        sync: false
+      - key: ACP_LOKI_URL
+        sync: false
+      - key: ACP_API_KEY
+        sync: false
+      - key: ACP_STREAMING_AGENTS
+        value: laira,loki
+      - key: WHISPER_MODEL
+        value: tiny
+      - key: EDGE_TTS_VOICE_LAIRA
+        value: fa-IR-DilaraNeural
+      - key: EDGE_TTS_VOICE_LOKI
+        value: fa-IR-FaridNeural
+
+  - type: worker
+    name: replik-meet-loki
+    runtime: docker
+    dockerfilePath: ./agents.Dockerfile
+    rootDir: meet-backend
+    plan: starter
+    envVars:
+      - key: AGENT_NAME
+        value: Loki
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: ACP_ENABLED
+        value: "true"
+      - key: ACP_LAIRA_URL
+        sync: false
+      - key: ACP_LOKI_URL
+        sync: false
+      - key: ACP_API_KEY
+        sync: false
+      - key: ACP_STREAMING_AGENTS
+        value: laira,loki
+      - key: WHISPER_MODEL
+        value: tiny
+      - key: EDGE_TTS_VOICE_LAIRA
+        value: fa-IR-DilaraNeural
+      - key: EDGE_TTS_VOICE_LOKI
+        value: fa-IR-FaridNeural

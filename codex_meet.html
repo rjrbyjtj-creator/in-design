@@ -1526,6 +1526,7 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
   </style>
+  <meta name="meet-api-base" content="">
 </head>
 <body>
   <div class="meet-shell">
@@ -1541,14 +1542,14 @@
         <div class="chat-messages" id="chatMessages">
           <div class="chat-msg">
             <div class="chat-msg-head">
-              <span class="chat-sender ai">Codex AI</span>
+              <span class="chat-sender ai">Laira</span>
               <span class="chat-time">16:12</span>
             </div>
             <div class="chat-bubble">معماری کامپوننت‌های جدید آماده بررسی است. Nova نتایج جستجو را همگام‌سازی کرده.</div>
           </div>
           <div class="chat-msg">
             <div class="chat-msg-head">
-              <span class="chat-sender" style="color:#5ab890;">Nova Research</span>
+              <span class="chat-sender" style="color:#5ab890;">Loki</span>
               <span class="chat-time">16:15</span>
             </div>
             <div class="chat-bubble">الگوهای استاندارد طراحی جمع‌آوری شد و در دسترس تیم ایجنت‌ها قرار گرفت.</div>
@@ -1568,10 +1569,10 @@
       <div class="panel-body" data-panel="people">
         <div class="panel-scroll">
           <div class="person-row">
-            <div class="person-info"><div class="person-dot" style="background:#d97757;">C</div><div><div class="person-name">Codex AI</div><div class="person-role">ایجنت کدنویسی · در حال صحبت</div></div></div>
+            <div class="person-info"><div class="person-dot" style="background:#d97757;">C</div><div><div class="person-name">Laira</div><div class="person-role">ایجنت صوتی اول · Laira</div></div></div>
           </div>
           <div class="person-row">
-            <div class="person-info"><div class="person-dot" style="background:#5ab890;">N</div><div><div class="person-name">Nova Research</div><div class="person-role">ایجنت پژوهش · ✋ دست بالا</div></div></div>
+            <div class="person-info"><div class="person-dot" style="background:#5ab890;">N</div><div><div class="person-name">Loki</div><div class="person-role">ایجنت صوتی دوم · Loki</div></div></div>
           </div>
           <div class="person-row">
             <div class="person-info"><div class="person-dot" style="background:#e0a458;">P</div><div><div class="person-name">Pixel UI</div><div class="person-role">ایجنت طراحی رابط</div></div></div>
@@ -1606,8 +1607,8 @@
     <main class="stage-container" id="stageContainer">
       <div class="stage-grid" id="stageGrid">
 
-        <!-- 1. Codex AI (Terracotta #d97757 - Speaking) -->
-        <section class="agent-tile speaking tile-spotlight" data-agent="codex" data-color="#d97757" data-shape="squircle" data-mood="code">
+        <!-- 1. Laira (Terracotta #d97757 - Speaking) -->
+        <section class="agent-tile tile-spotlight" data-agent="codex" data-color="#d97757" data-shape="squircle" data-mood="code">
           <div class="tile-ambient" style="background:radial-gradient(320px 200px at 50% 45%, rgba(217,119,87,0.13), transparent 72%);"></div>
           <div class="tile-top-bar">
             <span class="hand-badge">✋ دست بالا</span>
@@ -1619,13 +1620,13 @@
           </div>
           <div class="mascot-arena" data-mascot="codex"></div>
           <div class="tile-bottom-bar">
-            <div class="nameplate"><span>Codex AI</span><span class="nameplate-role">· معماری و کد</span></div>
+            <div class="nameplate"><span>Laira</span><span class="nameplate-role">· معماری و کد</span></div>
             <div class="mic-pill active-wave"><div class="voice-bars"><span></span><span></span><span></span></div></div>
           </div>
         </section>
 
-        <!-- 2. Nova Research (Sage Mint #5ab890 - Hand Raised) -->
-        <section class="agent-tile hand-raised" data-agent="nova" data-color="#5ab890" data-shape="capsule" data-mood="search">
+        <!-- 2. Loki (Sage Mint #5ab890 - Hand Raised) -->
+        <section class="agent-tile" data-agent="nova" data-color="#5ab890" data-shape="capsule" data-mood="search">
           <div class="tile-ambient" style="background:radial-gradient(300px 190px at 50% 45%, rgba(90,184,144,0.11), transparent 72%);"></div>
           <div class="tile-top-bar">
             <span class="hand-badge">✋ دست بالا</span>
@@ -1637,7 +1638,7 @@
           </div>
           <div class="mascot-arena" data-mascot="nova"></div>
           <div class="tile-bottom-bar">
-            <div class="nameplate"><span>Nova Research</span><span class="nameplate-role">· پژوهش و وب</span></div>
+            <div class="nameplate"><span>Loki</span><span class="nameplate-role">· پژوهش و وب</span></div>
             <div class="mic-pill">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path d="M19 10v2a7 7 0 01-14 0v-2"></path></svg>
             </div>
@@ -1645,7 +1646,7 @@
         </section>
 
         <!-- 3. Pixel UI (Warm Amber #e0a458) -->
-        <section class="agent-tile" data-agent="pixel" data-color="#e0a458" data-shape="pillow" data-mood="thinking">
+        <section class="agent-tile demo-agent" data-agent="pixel" data-color="#e0a458" data-shape="pillow" data-mood="thinking">
           <div class="tile-ambient" style="background:radial-gradient(300px 190px at 50% 45%, rgba(224,164,88,0.11), transparent 72%);"></div>
           <div class="tile-top-bar">
             <span class="hand-badge">✋ دست بالا</span>
@@ -1665,7 +1666,7 @@
         </section>
 
         <!-- 4. Atlas Data (Slate Blue #6ca6d9) -->
-        <section class="agent-tile" data-agent="atlas" data-color="#6ca6d9" data-shape="cube" data-mood="idle">
+        <section class="agent-tile demo-agent" data-agent="atlas" data-color="#6ca6d9" data-shape="cube" data-mood="idle">
           <div class="tile-ambient" style="background:radial-gradient(300px 190px at 50% 45%, rgba(108,166,217,0.10), transparent 72%);"></div>
           <div class="tile-top-bar">
             <span class="hand-badge">✋ دست بالا</span>
@@ -1685,7 +1686,7 @@
         </section>
 
         <!-- 5. Echo QA (Muted Coral Rose #d96b78) -->
-        <section class="agent-tile" data-agent="echo" data-color="#d96b78" data-shape="dome" data-mood="happy">
+        <section class="agent-tile demo-agent" data-agent="echo" data-color="#d96b78" data-shape="dome" data-mood="happy">
           <div class="tile-ambient" style="background:radial-gradient(300px 190px at 50% 45%, rgba(217,107,120,0.10), transparent 72%);"></div>
           <div class="tile-top-bar">
             <span class="hand-badge">✋ دست بالا</span>
@@ -1719,7 +1720,7 @@
           <span class="cam-off-tag">دوربین ایجنت خاموش است</span>
           <div class="tile-bottom-bar">
             <div class="nameplate"><span>Orchestrator (شما)</span><span class="nameplate-role">· هماهنگ‌کننده</span></div>
-            <div class="mic-pill" id="selfMicPill">
+            <div class="mic-pill muted" id="selfMicPill">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path d="M19 10v2a7 7 0 01-14 0v-2"></path></svg>
             </div>
           </div>
@@ -1747,15 +1748,15 @@
             <div class="share-preview-card">
               <div style="display:flex;align-items:center;justify-content:space-between;">
                 <span style="font-size:13.5px;font-weight:600;">هماهنگی ایجنت‌های هوشمند</span>
-                <span style="font-size:11px;color:#10b981;">۶ ایجنت متصل</span>
+                <span style="font-size:11px;color:#10b981;">۲ ایجنت صوتی</span>
               </div>
               <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
                 <div style="background:#191919;border:1px solid var(--border-strong);border-radius:10px;padding:12px;">
-                  <div style="font-size:12px;color:#d97757;font-weight:600;">Codex AI</div>
+                  <div style="font-size:12px;color:#d97757;font-weight:600;">Laira</div>
                   <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">معماری و کدنویسی</div>
                 </div>
                 <div style="background:#191919;border:1px solid var(--border-strong);border-radius:10px;padding:12px;">
-                  <div style="font-size:12px;color:#5ab890;font-weight:600;">Nova Research</div>
+                  <div style="font-size:12px;color:#5ab890;font-weight:600;">Loki</div>
                   <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">جستجو و مستندات</div>
                 </div>
                 <div style="background:#191919;border:1px solid var(--border-strong);border-radius:10px;padding:12px;">
@@ -1767,8 +1768,8 @@
           </div>
         </div>
         <div class="screenshare-strip">
-          <div class="mini-tile" style="border-color:var(--accent-blue);"><span class="nameplate" style="position:absolute;bottom:8px;right:8px;">Codex AI</span><div style="width:44px;height:36px;border-radius:12px;background:#d97757;"></div></div>
-          <div class="mini-tile"><span class="nameplate" style="position:absolute;bottom:8px;right:8px;">Nova Research</span><div style="width:44px;height:36px;border-radius:16px;background:#5ab890;"></div></div>
+          <div class="mini-tile" style="border-color:var(--accent-blue);"><span class="nameplate" style="position:absolute;bottom:8px;right:8px;">Laira</span><div style="width:44px;height:36px;border-radius:12px;background:#d97757;"></div></div>
+          <div class="mini-tile"><span class="nameplate" style="position:absolute;bottom:8px;right:8px;">Loki</span><div style="width:44px;height:36px;border-radius:16px;background:#5ab890;"></div></div>
           <div class="mini-tile"><span class="nameplate" style="position:absolute;bottom:8px;right:8px;">Pixel UI</span><div style="width:44px;height:36px;border-radius:14px;background:#e0a458;"></div></div>
           <div class="mini-tile"><span class="nameplate" style="position:absolute;bottom:8px;right:8px;">Orchestrator</span><div style="width:44px;height:36px;border-radius:12px;background:#c8b69e;"></div></div>
         </div>
@@ -1776,7 +1777,7 @@
 
       <!-- Live Captions Bar -->
       <div class="captions-bar" id="captionsBar">
-        <span class="caption-speaker" id="captionSpeaker">Codex AI:</span>
+        <span class="caption-speaker" id="captionSpeaker">Laira:</span>
         <span class="caption-text" id="captionText">«تمام توکن‌های رابط کاربری با تم تیره همگام شد؛ Nova می‌تونی خروجی پژوهش رو اضافه کنی.»</span>
       </div>
 
@@ -1802,7 +1803,7 @@
 
           <button type="button" class="ctl-btn" id="micBtn" title="میکروفون">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path><path d="M19 10v2a7 7 0 01-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
-            <span>صدا باز</span>
+            <span>میکروفون خاموش</span>
           </button>
 
           <button type="button" class="ctl-btn" id="camBtn" title="دوربین">
@@ -1844,7 +1845,7 @@
           <button type="button" class="icon-btn-sm" data-drawer-tab="info" title="اطلاعات جلسه">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
           </button>
-          <button type="button" class="icon-btn-sm" data-drawer-tab="people" title="ایجنت‌های حاضر (۶)">
+          <button type="button" class="icon-btn-sm" data-drawer-tab="people" title="ایجنت‌های حاضر (۳)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg>
           </button>
           <button type="button" class="icon-btn-sm" data-drawer-tab="chat" title="پیام‌های جلسه">
@@ -1893,7 +1894,7 @@
       // On-demand side drawer
       const drawer = $('sideDrawer');
       let currentTab = null;
-      const TITLES = { chat: 'پیام‌های جلسه', people: 'ایجنت‌های حاضر (۶)', info: 'اطلاعات جلسه' };
+      const TITLES = { chat: 'پیام‌های جلسه', people: 'ایجنت‌های حاضر (۳)', info: 'اطلاعات جلسه' };
 
       function toggleDrawer(tab) {
         if (drawer.classList.contains('open') && currentTab === tab) {
@@ -1973,8 +1974,8 @@
 
       // Live Captions
       const captionLines = [
-        ['Codex AI:', '«تمام توکن‌های رابط کاربری با تم تیره همگام شد؛ Nova می‌تونی خروجی پژوهش رو اضافه کنی.»'],
-        ['Nova Research:', '«منابع و ساختار چیدمان گوگل میت بررسی و روی گرید جدید اعمال شد.»'],
+        ['Laira:', '«تمام توکن‌های رابط کاربری با تم تیره همگام شد؛ Nova می‌تونی خروجی پژوهش رو اضافه کنی.»'],
+        ['Loki:', '«منابع و ساختار چیدمان گوگل میت بررسی و روی گرید جدید اعمال شد.»'],
         ['Pixel UI:', '«کاراکترهای اختصاصی هر ۶ ایجنت با انیمیشن تنفس و پلک‌زدن آماده است.»']
       ];
       let capIdx = 0, capTimer = null;
@@ -2245,5 +2246,149 @@
     })();
   </script>
 
+
+
+  <!-- LiveKit voice bridge; the existing meeting UI and mascot engine remain intact. -->
+  <script type="module">
+    const apiBase = (document.querySelector('meta[name="meet-api-base"]')?.content || '').trim().replace(/\/$/, '') || window.location.origin;
+    const roomName = 'codex-ai-sync';
+    const micButton = document.getElementById('micBtn');
+    const endButton = document.getElementById('endCallBtn');
+    const rejoinButton = document.getElementById('rejoinBtn');
+    let liveRoom = null;
+    let micEnabled = false;
+    let livekitModule = null;
+
+    const toast = (message) => {
+      const node = document.getElementById('toastPill');
+      if (!node) return;
+      node.textContent = message;
+      node.classList.add('show');
+      window.setTimeout(() => node.classList.remove('show'), 2600);
+    };
+
+    function setMicUI(enabled) {
+      micEnabled = enabled;
+      micButton?.classList.toggle('muted-off', !enabled);
+      const label = micButton?.querySelector('span');
+      if (label) label.textContent = enabled ? 'میکروفون روشن' : 'میکروفون خاموش';
+      document.getElementById('selfMicPill')?.classList.toggle('muted', !enabled);
+    }
+
+    function agentTileFor(identity) {
+      const key = String(identity || '').toLowerCase();
+      if (key.includes('laira') || key.includes('codex') || key.includes('agent-1')) return document.querySelector('[data-agent="codex"]');
+      if (key.includes('loki') || key.includes('nova') || key.includes('agent-2')) return document.querySelector('[data-agent="nova"]');
+      return null;
+    }
+
+    function attachRemoteTrack(track, participant) {
+      if (!track || track.kind !== 'audio') return;
+      const audio = track.attach();
+      audio.autoplay = true;
+      audio.dataset.participant = participant.identity;
+      audio.style.display = 'none';
+      document.body.appendChild(audio);
+    }
+
+    async function connectRoom() {
+      if (liveRoom?.state === 'connected') return liveRoom;
+      const response = await fetch(apiBase + '/api/meet/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          room: roomName,
+          identity: 'host-' + (window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2)),
+          display_name: 'Orchestrator'
+        })
+      });
+      if (!response.ok) {
+        const detail = await response.json().catch(() => ({}));
+        throw new Error(detail.detail || 'دریافت مجوز اتصال ناموفق بود؛ تنظیمات بک‌اند را بررسی کن.');
+      }
+      const credentials = await response.json();
+      if (!credentials.url || !credentials.token) throw new Error('پاسخ بک‌اند ناقص است: آدرس LiveKit یا توکن وجود ندارد.');
+      if (!livekitModule) livekitModule = await import('https://cdn.jsdelivr.net/npm/livekit-client@2.15.6/dist/livekit-client.esm.mjs');
+      const { Room, RoomEvent } = livekitModule;
+      liveRoom = new Room({ adaptiveStream: true, dynacast: true });
+      liveRoom.on(RoomEvent.TrackSubscribed, (track, publication, participant) => attachRemoteTrack(track, participant));
+      liveRoom.on(RoomEvent.TrackUnsubscribed, (track) => track.detach().forEach((node) => node.remove()));
+      liveRoom.on(RoomEvent.ParticipantConnected, (participant) => {
+        const tile = agentTileFor(participant.identity);
+        if (tile) {
+          tile.dataset.livekitIdentity = participant.identity;
+          tile.classList.add('connected');
+        }
+      });
+      liveRoom.on(RoomEvent.ParticipantDisconnected, (participant) => {
+        const tile = agentTileFor(participant.identity);
+        if (tile) tile.classList.remove('connected', 'speaking');
+      });
+      liveRoom.on(RoomEvent.ActiveSpeakersChanged, (speakers) => {
+        document.querySelectorAll('.agent-tile[data-livekit-identity]').forEach((tile) => tile.classList.remove('speaking'));
+        speakers.forEach((speaker) => agentTileFor(speaker.identity)?.classList.add('speaking'));
+      });
+      liveRoom.on(RoomEvent.Disconnected, () => {
+        liveRoom = null;
+        setMicUI(false);
+      });
+      await liveRoom.connect(credentials.url, credentials.token);
+      if (Array.isArray(credentials.agents_dispatched) && credentials.agents_dispatched.length < 2) {
+        toast('اتاق صوتی وصل شد؛ Workerهای Laira و Loki هنوز کامل آماده نیستند.');
+      } else {
+        toast('اتاق صوتی وصل شد؛ درخواست ورود Laira و Loki ثبت شد');
+      }
+      return liveRoom;
+    }
+
+    async function setMicrophone(enabled) {
+      const room = await connectRoom();
+      await room.localParticipant.setMicrophoneEnabled(enabled);
+      setMicUI(enabled);
+      toast(enabled ? 'میکروفون فعال شد' : 'میکروفون بی‌صدا شد');
+    }
+
+    micButton?.addEventListener('click', async (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      try {
+        await setMicrophone(!micEnabled);
+      } catch (error) {
+        console.error('[meet] microphone error:', error);
+        toast(error.message || 'اتصال صوتی برقرار نشد');
+      }
+    }, true);
+
+    endButton?.addEventListener('click', async () => {
+      if (liveRoom) {
+        await liveRoom.disconnect();
+        liveRoom = null;
+      }
+      setMicUI(false);
+    }, true);
+
+    rejoinButton?.addEventListener('click', async () => {
+      try {
+        await connectRoom();
+      } catch (error) {
+        console.error('[meet] reconnect error:', error);
+        toast(error.message || 'اتصال مجدد ناموفق بود');
+      }
+    });
+
+    document.getElementById('chatForm')?.addEventListener('submit', async () => {
+      const message = document.getElementById('chatInput')?.value?.trim();
+      if (!message || !liveRoom?.localParticipant) return;
+      try {
+        const payload = new TextEncoder().encode(JSON.stringify({ type: 'chat', text: message, sender: 'Orchestrator' }));
+        await liveRoom.localParticipant.publishData(payload, { reliable: true });
+      } catch (error) {
+        console.warn('[meet] chat broadcast failed:', error);
+      }
+    }, true);
+
+    window.addEventListener('beforeunload', () => { if (liveRoom) liveRoom.disconnect(); });
+    window.meetLiveKit = { connect: connectRoom, disconnect: () => liveRoom?.disconnect(), setMicrophone };
+  </script>
 
 </body></html>
